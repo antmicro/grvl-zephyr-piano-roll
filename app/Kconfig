@@ -1,0 +1,107 @@
+# Copyright (c) 2026 Antmicro <www.antmicro.com>
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Zephyr"
+
+source "Kconfig.zephyr"
+
+endmenu # Zephyr
+
+menu "Application"
+
+module = APP
+module-str = App
+source "subsys/logging/Kconfig.template.log_config"
+
+choice ROMFS_STORAGE
+	prompt "GUI assets (romfs) storage"
+	default ROMFS_EMBEDDED
+
+config ROMFS_EMBEDDED
+	bool "Embedded in the firmware"
+	help
+	  Compile the contents of romfs into the firmware (internal flash) and
+	  let grvl read them from there, see scripts/embed_romfs.py. No SD card
+	  is needed, but changing the assets requires reflashing.
+
+config ROMFS_SDCARD
+	bool "ext2 filesystem on the SD card"
+	select FILE_SYSTEM
+	select FILE_SYSTEM_EXT2
+	select DISK_ACCESS
+	help
+	  Mount an SD card with the contents of romfs at /romfs, see
+	  SDCARD_IMAGE for generating its image.
+
+endchoice
+
+choice APP_LAYOUT
+	prompt "GUI layout"
+	default APP_LAYOUT_SD
+	help
+	  The layout must match the resolution of the display, which is set in
+	  the devicetree. The hd-720p, fhd-1080p30 and 3x2-720p snippets set
+	  both.
+
+config APP_LAYOUT_SD
+	bool "640x480"
+	help
+	  romfs/gui.xml and the images without a suffix.
+
+config APP_LAYOUT_HD
+	bool "1280x720"
+	help
+	  romfs/gui-hd.xml and the *-hd.png images: the elements of the
+	  640x480 design scaled by 1.5, with the piano roll stretched over the
+	  whole width.
+
+config APP_LAYOUT_FHD
+	bool "1920x1080"
+	help
+	  romfs/gui-fhd.xml and the *-fhd.png images: the 1280x720 layout
+	  scaled by 1.5.
+
+config APP_LAYOUT_3X2
+	bool "1080x720"
+	help
+	  romfs/gui-3x2.xml and the *-3x2.png images: the 1280x720 layout
+	  narrowed to 1080 pixels for a 3:2 display.
+
+endchoice
+
+config APP_BENCH
+	bool "On-target rendering benchmark"
+	help
+	  Replace the mouse with a scripted one and print frame statistics
+	  over the console for each of four 600-frame phases (idle cursor,
+	  moving cursor, playing sequencer, painting notes), repeated
+	  forever. Frame period, render and swap (wait for the vertical
+	  blanking) times are printed in microseconds as average/maximum,
+	  "vb" counts frames by how many refresh periods they took.
+	  See src/bench.h.
+
+config ROMFS_SUBSET_FONTS
+	bool "Subset the fonts"
+	default y
+	help
+	  Strip the TrueType fonts down to the glyphs the GUI uses (ASCII) before
+	  embedding them or putting them in the SD card image, see
+	  scripts/stage_romfs.py. Shrinks the fonts from ~1.5 MB to ~50 KB,
+	  without it they do not fit in the internal flash. Requires fonttools
+	  in the Python environment used by the build.
+
+config SDCARD_IMAGE
+	bool "Generate SD card image"
+	depends on ROMFS_SDCARD
+	default y
+	help
+	  Generate an sdcard image with ext2 filesystem using contents of romfs
+
+config SDCARD_IMAGE_SIZE
+	int "Image size"
+	depends on SDCARD_IMAGE
+	default 8
+	help
+	  Defines generated sdcard image size (in MB)
+
+endmenu # Application

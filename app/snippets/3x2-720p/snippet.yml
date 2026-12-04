@@ -1,0 +1,7 @@
+name: 3x2-720p
+description: 1080x720 (3:2) at 60 Hz over HDMI with the GUI layout for it
+boards:
+  stm32h747i_disco/stm32h747xx/m7:
+    append:
+      EXTRA_DTC_OVERLAY_FILE: boards/stm32h747i_disco_stm32h747xx_m7.overlay
+      EXTRA_CONF_FILE: 3x2-720p.conf

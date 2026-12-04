@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc>
+    <!--
+        1080x720 (CONFIG_APP_LAYOUT_3X2, 3:2): gui-hd.xml narrowed to 1080 pixels, laid out over
+        the whole width. The piano roll geometry must match src/layout.h.
+    -->
+    <customView id="main" backgroundColor="#FF101010">
+        <image id="grvl_logo" contentId="grvl" x="46" y="30" />
+        <label id="title" x="347" y="45" width="387" height="30" text="Piano Roll" font="inter-medium-30" textColor="#FFE9E9E9" alignment="Center" />
+
+        <image id="zephyr_logo" contentId="zephyr" x="828" y="35" />
+        <label id="version" x="884" y="44" width="150" height="38" text="ZEPHYR V0.0.00" font="geistmono-regular-18" textColor="#FFE9E9E9" alignment="Left" />
+
+        <!-- Static keyboard + grid artwork, the widget on top draws notes and the playhead -->
+        <image id="roll_art" contentId="roll" x="34" y="96" />
+        <pianoRoll id="roll" x="46" y="108" width="988" height="480" />
+
+        <label id="hint" x="34" y="612" width="1012" height="18" text="Click the keys to play. Click or drag on the grid to draw notes." font="inter-regular-18" textColor="#FF6E6E6E" alignment="Center" />
+
+        <button id="play" x="46" y="645" width="126" height="45" text="Play" font="inter-regular-18" textColor="#FFE9E9E9" activeTextColor="#FF464646" image="play" alignment="Center" contentLayout="Inline" borderType="box" borderArcRadius="22" backgroundColor="#FF1A1A1A" borderColor="#FF2C2C2C" activeBackgroundColor="#FF0B0B0B" onClick="PlayClicked" />
+        <button id="stop" visible="false" x="46" y="645" width="126" height="45" text="Stop" font="inter-regular-18" textColor="#FFE9E9E9" activeTextColor="#FF464646" image="stop" alignment="Center" contentLayout="Inline" borderType="box" borderArcRadius="22" backgroundColor="#FF1A1A1A" borderColor="#FF00BD70" activeBackgroundColor="#FF0B0B0B" onClick="StopClicked" />
+        <button id="clear" x="184" y="645" width="126" height="45" text="Clear" font="inter-regular-18" textColor="#FFE9E9E9" activeTextColor="#FF464646" image="clear" alignment="Center" contentLayout="Inline" borderType="box" borderArcRadius="22" backgroundColor="#FF1A1A1A" borderColor="#FF2C2C2C" activeBackgroundColor="#FF0B0B0B" onClick="ClearClicked" />
+
+        <division id="bpm_box" x="322" y="645" width="225" height="45" borderType="box" borderArcRadius="22" backgroundColor="#FF1A1A1A" borderColor="#FF2C2C2C">
+            <button id="bpm_down" x="5" y="5" width="36" height="36" text="-" font="inter-medium-30" textColor="#FFE9E9E9" activeTextColor="#FF464646" alignment="Center" borderType="box" borderArcRadius="18" backgroundColor="#FF262626" activeBackgroundColor="#FF0B0B0B" onClick="BpmDownClicked" />
+            <label id="bpm" x="45" y="12" width="135" height="21" text="110 BPM" font="geistmono-medium-18" textColor="#FFE9E9E9" alignment="Center" />
+            <button id="bpm_up" x="184" y="5" width="36" height="36" text="+" font="inter-medium-30" textColor="#FFE9E9E9" activeTextColor="#FF464646" alignment="Center" borderType="box" borderArcRadius="18" backgroundColor="#FF262626" activeBackgroundColor="#FF0B0B0B" onClick="BpmUpClicked" />
+        </division>
+
+        <division id="status_dot" x="706" y="661" width="12" height="12" borderType="box" borderArcRadius="6" backgroundColor="#FF464646" />
+        <label id="status" x="728" y="657" width="306" height="21" text="No USB audio device" font="inter-regular-18" textColor="#FFA1A1A1" alignment="Left" />
+
+        <image id="cursor" contentId="cursor" x="540" y="360" />
+    </customView>
+</doc>

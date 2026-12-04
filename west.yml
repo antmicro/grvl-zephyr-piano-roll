@@ -1,0 +1,37 @@
+# Copyright (c) 2026 Antmicro <www.antmicro.com>
+# SPDX-License-Identifier: Apache-2.0
+#
+# Zephyr comes from the antmicro/zephyr fork, branch `piano-roll-uac1`:
+# USB host UAC1/UAC2 with MAX3421E isochronous transfers, the ADV7535 HDMI
+# driver and the USB HID boot class. If the fork is already checked out in
+# ../grvl-zephyr, update only the modules: `west update grvl hal_stm32 cmsis_6`.
+
+manifest:
+  remotes:
+    - name: antmicro
+      url-base: https://github.com/antmicro
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      path: grvl-zephyr
+      remote: antmicro
+      revision: piano-roll-uac1
+      west-commands: scripts/west-commands.yml
+    - name: grvl
+      path: modules/grvl
+      remote: antmicro
+      revision: hd-720p
+    - name: hal_stm32
+      path: modules/hal/stm32
+      remote: zephyrproject
+      revision: 9b6fb9e0ee432d12a31b6327a3690d243b74d178
+    - name: cmsis_6
+      repo-path: CMSIS_6
+      path: modules/hal/cmsis_6
+      remote: zephyrproject
+      revision: b2dfbe1a20bbd49c2d2c605073799671074bbb30
+
+  self:
+    path: piano-roll

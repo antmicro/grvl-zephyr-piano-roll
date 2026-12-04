@@ -1,0 +1,45 @@
+/*
+ * 1080x720@60 (3:2), custom timing on the same clocks as the 1280x720 setup.
+ *
+ * Pixel clock (73.958 MHz) and DSI lane rate (887.5 Mbit/s) are unchanged:
+ * the line total stays 1650 pixels, so hactive shrinks by 200 and the
+ * extra 200 pixels go into the front porch.
+ *   1080 + 40 + 220 + 310 = 1650 ; 720 + 5 + 20 + 5 = 750 -> 59.76 Hz
+ */
+
+&ltdc {
+	width = <1080>;
+	height = <720>;
+
+	display-timings {
+		hsync-len = <40>;
+		vsync-len = <5>;
+		hback-porch = <220>;
+		vback-porch = <20>;
+		hfront-porch = <310>;
+		vfront-porch = <5>;
+	};
+};
+
+&pll3 {
+	div-m = <4>;
+	mul-n = <71>;
+	div-r = <6>;
+};
+
+&mipi_dsi {
+	pll-ndiv = <71>;
+	pll-idf = <2>;
+	pll-odf = <0>;
+
+	adv7535@0 {
+		hactive = <1080>;
+		hsync = <40>;
+		hfp = <310>;
+		hbp = <220>;
+		vactive = <720>;
+		vsync = <5>;
+		vfp = <5>;
+		vbp = <20>;
+	};
+};

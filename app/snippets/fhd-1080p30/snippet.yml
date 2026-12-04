@@ -1,0 +1,7 @@
+name: fhd-1080p30
+description: 1920x1080 at 30 Hz over HDMI with the GUI layout scaled to it
+boards:
+  stm32h747i_disco/stm32h747xx/m7:
+    append:
+      EXTRA_DTC_OVERLAY_FILE: boards/stm32h747i_disco_stm32h747xx_m7.overlay
+      EXTRA_CONF_FILE: fhd-1080p30.conf
